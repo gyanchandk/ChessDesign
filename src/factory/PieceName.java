@@ -1,4 +1,18 @@
 package factory;
 
 public enum PieceName {
+    WHITEKING,
+    WHITEQUEEN,
+    WHITEROOK,
+    WHITEKNIGHT,
+    WHITEBISHOP,
+    WHITEPAWN,
+    BLACKKING,
+    BLACKQUEEN,
+    BLACKROOK,
+    BLACKKNIGHT,
+    BLACKBISHOP,
+    BLACKPAWN,
+    NULLPIECE
 }
+//KQRNBPkqrnbp

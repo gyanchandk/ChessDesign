@@ -1,4 +1,7 @@
 package factory;
 
-public interface Pawn {
+import game.Cell;
+
+public interface Pawn extends Piece {
+    public void moveTo(Cell cell);
 }

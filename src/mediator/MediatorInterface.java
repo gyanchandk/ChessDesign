@@ -1,5 +1,10 @@
 package mediator;
 
+import game.Cell;
+
+import java.util.ArrayList;
+
 public interface MediatorInterface {
-    void sendMessage()
+    void addUser(User user);
+    void sendMessage(User sender, Event event, ArrayList<Cell> squares,String msg);
 }
