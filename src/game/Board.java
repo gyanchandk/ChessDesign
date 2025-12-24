@@ -134,7 +134,7 @@ public class Board  implements User {
     public void makeMove(Piece piece, Cell cell){
 
         clickedPiece = piece;
-        decipherMove(cell);
+        decipherMove(piece,cell);
 
     }
 
@@ -144,8 +144,9 @@ public class Board  implements User {
         Memento memento = moveRecorder.getLastSavedMemento();
         if (memento==null)return;
 
-        if (memento.isPromotionMove)
-            memento = moveRecorder.getLastSavedMemento();
+        //TODO: uncomment when promotion requires intervention
+//        if (memento.isPromotionMove)
+//            memento = moveRecorder.getLastSavedMemento();
 
         for (Movement mv: memento.movements){
             placePieceAt(mv.before,mv.cell,Direction.UNDO_MOVE);
@@ -227,7 +228,7 @@ public class Board  implements User {
         return (pieces[x][y].getMoveCount()==0 ?false :true);
     }
 
-    private Piece pieceAt(Cell cell){
+    public Piece pieceAt(Cell cell){
         return pieces[cell.getX()][cell.getY()];
     }
 
@@ -267,16 +268,6 @@ public class Board  implements User {
         if (event == Event.MAKE_MOVE ){
             Cell dest = squares.get(0);
 
-            decipherMove(dest);
-
-            //extra work for promotion moves
-            if ((dest.getX()==0 && clickedPiece.getName()== PieceName.WHITEPAWN) ||
-                    (dest.getX()==7 && clickedPiece.getName()==PieceName.BLACKPAWN )){
-                initiatePromotionMsg(dest);
-
-            }
-
-
 
         }
 
@@ -285,17 +276,15 @@ public class Board  implements User {
         }
     }
 
-    private void handleCastle(){
 
-    }
 
-    private void decipherMove(Cell dest){
+    private void decipherMove(Piece piece,Cell dest){
         //print();
         Cell tmpEnpassantSq = enpassantSquare;
         enpassantSquare = null;
         ArrayList<Movement> movements = new ArrayList<>();
         //m1.,m2,m3
-        Piece piece = clickedPiece;
+
         Cell src = piece.getSquare();
 
         //castling moves
@@ -374,6 +363,11 @@ public class Board  implements User {
 
         }
 
+        if (dest.promoteTo!='.'){
+            handlePromotionAutomatically(piece,dest);
+            return;
+        }
+
 
         //promotion moves
 //        if (piece.getName()==PieceName.WHITEPAWN && dest.getX()==0){
@@ -402,6 +396,24 @@ public class Board  implements User {
 
 
        // print();
+
+    }
+    private void handlePromotionAutomatically(Piece piece, Cell dest){
+        Cell src = piece.getSquare();
+        Piece destPiece = pieceAt(dest);
+        placePieceAt(nullPiece,src,Direction.MAKE_MOVE);
+        Piece promotedPiece = factory.getPiece(dest.promoteTo);
+        placePieceAt(promotedPiece,dest,Direction.MAKE_MOVE);
+
+        ArrayList<Movement> movements = new ArrayList<>();
+        movements.add(new Movement(src,piece,nullPiece));
+        movements.add(new Movement(dest,destPiece,promotedPiece));
+
+        Memento memento = new Memento(movements,turn,enpassantSquare,true);
+        moveRecorder.saveMemento(memento);
+
+        makeUpdateSquareMsg(memento.movements,Direction.MAKE_MOVE);
+        changeTurn();
 
     }
 
@@ -467,7 +479,7 @@ public class Board  implements User {
 
         Piece king ;
 
-        if (turn == PieceColor.WHITE){
+        if (piece.getColor() == PieceColor.WHITE){
             king = pieceAt(whiteKingSquare);
         }else{
             king = pieceAt(blackKingSquare);
@@ -481,7 +493,7 @@ public class Board  implements User {
             undoMove();
 
         }
-        System.out.println("refined moves:"+refinedMoves);
+        //System.out.println("refined moves:"+refinedMoves);
         return refinedMoves;
     }
 
@@ -528,10 +540,13 @@ public class Board  implements User {
             }
         }
 
-        System.out.println(moves);
+        //System.out.println(moves);
         return moves;
 
     }
 
 
+    public ArrayList<Cell> getMovesForPieceAt(Cell cell){
+        return getMoves(pieceAt(cell));
+    }
 }
