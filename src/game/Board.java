@@ -141,7 +141,6 @@ public class Board  implements User {
 
     public void undoMove(){
 
-
         Memento memento = moveRecorder.getLastSavedMemento();
         if (memento==null)return;
 

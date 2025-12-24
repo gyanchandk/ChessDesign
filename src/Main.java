@@ -63,24 +63,15 @@ public class Main {
     }
     public static void main(String[] args) {
 
-        //String fen ="2r5/3pk3/8/2P5/8/2K5/8/8 w - - 5 4";
+        String fen ="r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - ";
         //fen = "rnb2k1r/pp1Pbppp/2p5/q7/2B5/8/PPPQNnPP/RNB1K2R w KQ - 3 9";
         //fen = "r6r/1b4bq/8/8/8/8/6kB/R3K2R w KQ - 0 1";
         //fen = "r3k2r/p1pp1pb1/bn2Qnp1/2qPN3/1p2P3/2N5/PPPBBPPP/R3K2R b KQkq - 3 2";
         //fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQqk - 1 2";
 
-        //Game game = new Game(fen);
+        Game game = new Game(fen);
 
-        for (int i=0;i<8;i++){
-            System.out.println();
-            for (int j=0;j<8;j++){
-                System.out.print(visited[i][j]);
-                visited[i][j]=-1;
-            }
-        }
 
-        visited[0][0]=0;
-        knightDance(1,new Cell(0,0));
 
 
 
