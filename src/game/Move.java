@@ -15,6 +15,6 @@ public class Move {
 
     @Override
     public String toString() {
-        return "\nPiece:"+piece.getName()+" ->"+squares;
+        return "\nPiece:"+piece.getName()+piece.getSquare()+" ->"+squares;
     }
 }

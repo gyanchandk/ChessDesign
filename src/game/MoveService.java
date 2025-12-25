@@ -130,7 +130,7 @@ public class MoveService {
         if(isNonePieceAt(x+1,y)){
             oneAhead=true;
 
-            if ((x+1)!=0)
+            if ((x+1)!=7)
                 squares.add(new Cell(x+1,y));
             else
                 handlePromotion(squares,x+1,y);
@@ -145,7 +145,7 @@ public class MoveService {
         //left capture
         if(isOpponentPieceAt(x+1,y-1,PieceColor.BLACK)){
 
-            if ((x+1)!=0)
+            if ((x+1)!=7)
             squares.add(new Cell(x+1,y-1));
 
             else
@@ -155,10 +155,10 @@ public class MoveService {
         //righ capture
         if(isOpponentPieceAt(x+1,y+1,PieceColor.BLACK)){
 
-            if ((x+1)!=0)
+            if ((x+1)!=7)
                 squares.add(new Cell(x+1,y+1));
             else
-                handlePromotion(squares,x-1,y+1);
+                handlePromotion(squares,x+1,y+1);
         }
 
         //enpassantCapture

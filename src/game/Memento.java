@@ -24,9 +24,9 @@ public class Memento {
 
     @Override
     public String toString() {
-        return (movements+" " +
-                "\n enpassantSq:"+ enPassantSq+
-                "\n turn:"+turn);
+        return ("\n"+movements+" " +
+                " ,enpassantSq:"+ enPassantSq+
+                " ,turn:"+turn);
 
     }
 }

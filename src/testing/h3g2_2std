@@ -1,0 +1,58 @@
+r . . . k . . r
+p . p p q p b .
+b n . . p n p .
+. . . P N . . .
+P p . . P . . .
+. . N . . Q . .
+. P P B B P p P
+R . . . K . . R
+Perft results for Kiwipete position, depth 2:
+All legal moves from this position:
+e5f7: 53
+e5d7: 54
+e5g6: 51
+e5c6: 50
+e5g4: 53
+e5c4: 51
+e5d3: 52
+f3f6: 48
+f3h5: 50
+f3f5: 54
+f3g4: 52
+f3f4: 52
+f3h3: 51
+f3g3: 52
+f3e3: 52
+f3d3: 51
+f3g2: 44
+c3b5: 48
+c3a2: 51
+c3d1: 51
+c3b1: 51
+e2a6: 45
+e2b5: 48
+e2c4: 50
+e2d3: 51
+e2f1: 57
+e2d1: 53
+d2h6: 48
+d2g5: 51
+d2f4: 52
+d2e3: 52
+d2c1: 52
+h1g1: 44
+h1f1: 52
+e1d1: 52
+a1a3: 53
+a1a2: 52
+a1d1: 52
+a1c1: 52
+a1b1: 52
+e1c1: 52
+d5e6: 55
+d5d6: 50
+a4a5: 52
+h2h3: 51
+b2b3: 51
+h2h4: 50
+Total nodes: 2400
