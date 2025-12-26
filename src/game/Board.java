@@ -132,8 +132,6 @@ public class Board  implements User {
 
 
     public void makeMove(Piece piece, Cell cell){
-
-        clickedPiece = piece;
         decipherMove(piece,cell);
 
     }
@@ -225,7 +223,7 @@ public class Board  implements User {
         }
 
 
-        System.out.println("turn:"+turn+" enpsSQ:"+enpassantSquare);
+        System.out.println("turn:"+turn+" enpsSQ:"+enpassantSquare+" "+clickedPiece);
     }
 
     PieceColor pieceColorAt(int i,int j){
@@ -257,8 +255,9 @@ public class Board  implements User {
         }
         if(event == Event.SQUARE_CLICKED ){
 
-
+           print();
             Cell cell = squares.get(0);
+            System.out.println(squares);
             Piece piece = pieces[cell.getX()][cell.getY()];
             clickedPiece = piece;
             //System.out.println("board :receivemsg:"+event +" "+piece.getName());
@@ -275,6 +274,8 @@ public class Board  implements User {
 
         if (event == Event.MAKE_MOVE ){
             Cell dest = squares.get(0);
+            System.out.println("before calling MAKE MOVE:");
+            print();
             makeMove(clickedPiece,dest);
 
         }
@@ -294,7 +295,7 @@ public class Board  implements User {
         enpassantSquare = null;
         Cell src = piece.getSquare();
 
-        //System.out.println(piece.getName()+" "+src+" : "+ dest);
+        System.out.println("decipher move called;"+piece.getName()+" "+src+" : "+ dest);
 
         //castling moves
         if (piece.getName() == PieceName.WHITEKING &&
@@ -389,6 +390,8 @@ public class Board  implements User {
         }
         movements.add(new Movement(dest,destPiece,piece,isDestCapturingCell));
         movements.add(new Movement(src,piece,nullPiece));
+
+        System.out.println("src,dest"+src+" "+dest);
         placePieceAt(piece,dest,Direction.MAKE_MOVE);
         placePieceAt(nullPiece,src,Direction.MAKE_MOVE);
         makeUpdateSquareMsg(movements,Direction.MAKE_MOVE);

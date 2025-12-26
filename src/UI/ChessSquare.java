@@ -60,6 +60,7 @@ public class ChessSquare extends JLabel implements MouseListener, User {
 
 
         if (!isPartOfHint)
+            System.out.println("clicked square:"+square.get(0));
             sendMessage(Event.SQUARE_CLICKED,square,null);
 
         if (isPartOfHint){
