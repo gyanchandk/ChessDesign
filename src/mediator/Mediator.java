@@ -18,11 +18,11 @@ public class Mediator implements MediatorInterface{
     public void sendMessage(User sender, Event event, ArrayList<Cell> squares, String msg) {
 
         //System.out.println("mediator: "+ sender.getClass() +" event:"+event);
-        for (User user: users){
-            if (user!=sender){
-                user.recieveMessage(event,squares,msg);
-            }
-        }
+//        for (User user: users){
+//            if (user!=sender){
+//                user.recieveMessage(event,squares,msg);
+//            }
+//        }
         //System.out.println("===============================");
 
     }

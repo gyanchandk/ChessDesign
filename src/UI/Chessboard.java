@@ -58,7 +58,7 @@ public class Chessboard extends JFrame  implements User {
             fen = Middleware.expandFEN(fen);
             chessbox.update(fen);
         }
-        //String fen = "r6r/1b2k1bq/8/8/7B/8/8/R3K2R";
+        //String perftData.txt = "r6r/1b2k1bq/8/8/7B/8/8/R3K2R";
 
     }
 }
