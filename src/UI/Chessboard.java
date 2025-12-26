@@ -15,6 +15,7 @@ public class Chessboard extends JFrame  implements User {
     private MediatorInterface mediator;
     private Chessbox chessbox;
     private MenuPanel menuPanel;
+    private ClockPanel clockPanel;
     private PromotionPanel whitePromotionPanel,blackPromotionPanel;
 
     public Chessboard(MediatorInterface mediator){
@@ -26,9 +27,11 @@ public class Chessboard extends JFrame  implements User {
         chessbox = new Chessbox(mediator);
         add(chessbox,BorderLayout.CENTER);
 
+        clockPanel = new ClockPanel();
+        add(clockPanel,BorderLayout.EAST);
 
         menuPanel = new MenuPanel(mediator);
-        add(menuPanel,BorderLayout.EAST);
+        add(menuPanel,BorderLayout.SOUTH);
 
         whitePromotionPanel = new WhitePromotionPanel(mediator);
         add(whitePromotionPanel,BorderLayout.NORTH);

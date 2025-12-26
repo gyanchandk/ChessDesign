@@ -89,9 +89,6 @@ public class Board  implements User {
 
         return false;
     }
-    public void addMoveRecorder(MoveRecorder recorder){
-        this.moveRecorder = recorder;
-    }
 
     private void initialCastlingRigts(String str){
 

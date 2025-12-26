@@ -1,6 +1,7 @@
 package game;
 
 import UI.Chessboard;
+import config.Config;
 import factory.PieceColor;
 import mediator.Mediator;
 import mediator.MediatorInterface;
@@ -19,19 +20,14 @@ public class Game {
     public Game(String fen){
 
         mediator = new Mediator();
-
         chessboard = new Chessboard(mediator);
         board = new Board(fen,mediator);
 
 
     }
 
-    public Board getBoard(){
-        return board;
+    public Game(){
+        this(Config.getDefaultFen());
     }
-
-
-
-
 
 }

@@ -16,6 +16,7 @@ public class ChessSquare extends JLabel implements MouseListener, User {
     private Cell id;
     private MediatorInterface mediator;
     private boolean isPartOfHint=false;
+    private JPopupMenu whitePromotionPopup,blackPromotionPopup;
     ChessSquare(MediatorInterface mediator) {
         this.mediator = mediator;
         setFont(new Font("Serif" ,Font.BOLD,50));
@@ -23,6 +24,11 @@ public class ChessSquare extends JLabel implements MouseListener, User {
         setHorizontalAlignment(SwingConstants.CENTER);
         setVerticalAlignment(SwingConstants.CENTER);
         addMouseListener(this );
+
+        whitePromotionPopup = new WhitePromotionPopup(mediator);
+        blackPromotionPopup = new BlackPromotionPopup(mediator);
+
+
     }
 
     public void setId(Cell id) {
@@ -51,6 +57,7 @@ public class ChessSquare extends JLabel implements MouseListener, User {
     public void mouseClicked(MouseEvent mouseEvent) {
         ArrayList<Cell> square = new ArrayList<>();
         square.add(id);
+
 
         if (!isPartOfHint)
             sendMessage(Event.SQUARE_CLICKED,square,null);
@@ -87,6 +94,11 @@ public class ChessSquare extends JLabel implements MouseListener, User {
 
     @Override
     public void recieveMessage(Event event, ArrayList<Cell> squares, String msg) {
-
+        if (event==Event.SHOW_WHITE_PROMOTION_POPUP){
+            whitePromotionPopup.show(this,0,0);
+        }
+        else if (event==Event.SHOW_BLACK_PROMOTION_POPUP) {
+            blackPromotionPopup.show(this,0,0);
+        }
     }
 }
