@@ -14,7 +14,6 @@ public class Game {
 
     private Board board;
     private Chessboard chessboard;
-    private MoveRecorder moveRecorder;
     private MediatorInterface mediator;
 
     public Game(String fen){
@@ -22,10 +21,8 @@ public class Game {
         mediator = new Mediator();
 
         chessboard = new Chessboard(mediator);
-        board = new Board(this,fen ,mediator);
+        board = new Board(fen,mediator);
 
-        moveRecorder = new MoveRecorder();
-        board.addMoveRecorder(moveRecorder);
 
     }
 

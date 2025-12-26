@@ -30,16 +30,18 @@ public class Board  implements User {
     private ArrayList<Cell> rmoves;
 
 
-    public Board (Game game,String fen, MediatorInterface mediator){
+    public Board (String fen, MediatorInterface mediator){
 
         this.mediator = mediator;
         factory = new Factory();
         nullPiece = factory.getPiece('.');
         moveService = new MoveService(this);
+        moveRecorder = new MoveRecorder();
         mediator.addUser(this);
 
         decipherFEN(fen);
     }
+
 
     private void decipherFEN(String f){
         String fen[] = f.split(" ");

@@ -6,6 +6,7 @@ import game.Cell;
 import game.Game;
 import game.Memento;
 import game.Movement;
+import testing.Perft;
 
 import java.util.ArrayList;
 
@@ -64,15 +65,10 @@ public class Main {
     public static void main(String[] args) {
 
         String fen = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1"; //wikipete
-        //perftData.txt = "rnb2k1r/pp1Pbppp/2p5/q7/2B5/8/PPPQNnPP/RNB1K2R w KQ - 3 9";
-        //perftData.txt = "r6r/1b4bq/8/8/8/8/6kB/R3K2R w KQ - 0 1";
-        //perftData.txt = "r3k2r/p1pp1pb1/bn2Qnp1/2qPN3/1p2P3/2N5/PPPBBPPP/R3K2R b KQkq - 3 2";
-        //perftData.txt = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQqk - 1 2";
-        //perftData.txt = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/Pp2P3/2N2Q1p/1PPBBPPP/R3K2R b KQkq a3 0 1";//a2a4 move
-        //perftData.txt = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/Pp2P3/2N2Q2/1PPBBPpP/R3K2R w KQkq - 0 1";//h3g2 move
 
 
-        Game game = new Game(fen);
+        Perft perft = new Perft();
+        perft.generateResult(2,fen);
 
 
 
