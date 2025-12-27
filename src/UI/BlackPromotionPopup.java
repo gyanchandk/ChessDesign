@@ -32,6 +32,8 @@ public class BlackPromotionPopup extends PromotionPopup{
         }else if (actionEvent.getSource().equals(knight)){
             sendMessage(Event.KNIGHT_PROMOTION,null,"n");
         }
+
+        setVisible(false);
     }
 
 

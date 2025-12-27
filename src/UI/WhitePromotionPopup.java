@@ -29,6 +29,8 @@ public class WhitePromotionPopup extends PromotionPopup{
         }else if (actionEvent.getSource().equals(knight)){
             sendMessage(Event.KNIGHT_PROMOTION,null,"N");
         }
+
+        setVisible(false);
     }
 
 }
