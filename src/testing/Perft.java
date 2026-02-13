@@ -19,7 +19,7 @@ public class Perft {
 
         for (Move mv :moves){
             for (Cell dest: mv.squares){
-                board.makeMove(mv.piece,dest,false);
+                board.makeMove(mv.piece,dest);
                 count+=perftCount(depth-1);
                 board.undoMove();
             }
@@ -54,7 +54,7 @@ public class Perft {
 
                 System.out.print(srcname+destname+": ");
 
-                board.makeMove(mv.piece,dest,false);
+                board.makeMove(mv.piece,dest);
 
                 long x = perftCount(depth);
                 System.out.print(x);

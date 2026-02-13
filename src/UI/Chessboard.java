@@ -1,5 +1,6 @@
 package UI;
 
+import clock.ClockConfig;
 import game.Cell;
 import game.Middleware;
 import mediator.Event;
@@ -25,13 +26,14 @@ public class Chessboard extends JFrame {
         chessbox = new Chessbox(mediator);
         add(chessbox,BorderLayout.CENTER);
 
-        clockPanel = new ClockPanel();
+        clockPanel = new ClockPanel(mediator);
         add(clockPanel,BorderLayout.EAST);
 
         menuPanel = new MenuPanel(mediator);
         add(menuPanel,BorderLayout.SOUTH);
 
-
+        long time = 10*60*1000;
+        new ClockConfig(time,time,mediator);
 
         setVisible(true);
 

@@ -7,6 +7,8 @@ import mediator.Mediator;
 import mediator.MediatorInterface;
 import mediator.User;
 
+import javax.swing.*;
+import java.awt.*;
 import java.util.Arrays;
 import java.util.List;
 
@@ -24,6 +26,14 @@ public class Game {
         board = new Board(fen,mediator);
 
 
+    }
+
+    public Board getBoard(){
+        return board;
+    }
+
+    public Chessboard getChessboard() {
+        return chessboard;
     }
 
     public Game(){

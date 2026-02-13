@@ -16,6 +16,8 @@ public class Mediator implements MediatorInterface{
     }
 
 
+
+
     @Override
     public void sendMessage(User sender, Event event, ArrayList<Cell> squares, String msg) {
 
@@ -24,11 +26,11 @@ public class Mediator implements MediatorInterface{
                 +" sq:"+squares
                 +"msg:"+msg);
 
-        for (User user: users){
-            if (user!=sender){
-                user.recieveMessage(event,squares,msg);
-            }
-        }
+//        for (User user: users){
+//            if (user!=sender){
+//                user.recieveMessage(event,squares,msg);
+//            }
+//        }
 
 
     }

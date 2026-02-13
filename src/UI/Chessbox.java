@@ -9,6 +9,7 @@ import mediator.User;
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.IllegalFormatCodePointException;
 
 public class Chessbox extends JPanel implements User{
     private ChessSquare[][] squares = new ChessSquare[8][8];
@@ -46,6 +47,7 @@ public class Chessbox extends JPanel implements User{
             for(int j=0;j<8;j++){
                 char notation = expandedFEN.charAt(k++);
                 squares[i][j].setText(ChessUnicode.getUnicode(notation));
+
             }
         }
 
@@ -92,7 +94,9 @@ public class Chessbox extends JPanel implements User{
         for(int i=0;i<msg.length();i++){
             Cell cell = sq.get(i);
             char notation = msg.charAt(i);
+
             this.squares[cell.getX()][cell.getY()].setText(ChessUnicode.getUnicode(notation));
+
         }
 
     }
@@ -127,10 +131,48 @@ public class Chessbox extends JPanel implements User{
         }
         else if (event == Event.UPDATE_SQUARES && msg!=null){
             updateSquares(squares,msg);
+            unHighlight();
         }
         else if (event == Event.SHOW_PROMOTION_POPUP){
             Cell promotingSq = squares.get(0);
             popPromotingOptions(promotingSq);
         }
+        else if (event == Event.GAME_OVER){
+            showGameOverMsg(msg);
+        }
+    }
+
+    public void showGameOverMsg(String gameOverMsg){
+        JLabel msg = new JLabel("GAME OVER");
+        msg.setFont(new Font("Serif" ,Font.BOLD,30));
+        msg.setForeground(Color.WHITE);
+        msg.setHorizontalAlignment(SwingConstants.CENTER);
+
+        JLabel reason = new JLabel(gameOverMsg);
+        reason.setForeground(Color.WHITE);
+        reason.setFont(new Font("Serif" ,Font.BOLD,15));
+        reason.setHorizontalAlignment(SwingConstants.CENTER);
+
+        JDialog dialog = new JDialog();
+        dialog.setModal(false);
+        dialog.setUndecorated(true);
+
+        JPanel panel = new JPanel();
+        panel.setLayout(new GridLayout(2,1));
+        panel.setBackground(Color.DARK_GRAY);
+        panel.setForeground(Color.WHITE);
+        panel.setBorder(BorderFactory.createTitledBorder("GAME OVER"));
+
+        panel.add(msg);
+        panel.add(reason);
+
+        dialog.add(panel);
+
+        dialog.setSize(300,200);
+        ChessSquare centerSquare = squares[3][3];
+        dialog.setLocation(centerSquare.getX(),centerSquare.getY());
+
+        dialog.setVisible(true);
+
     }
 }

@@ -6,6 +6,7 @@ import mediator.MediatorInterface;
 import mediator.User;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -22,6 +23,13 @@ public class MenuPanel extends JPanel implements ActionListener, User {
         undoBtn = new JButton("Undo");
         undoBtn.addActionListener(this);
         add(undoBtn);
+
+        JLabel label = new JLabel("\u2654");
+        label.setForeground(Color.white);
+        label.setBackground(Color.BLACK);
+        label.setFont(new Font("Serif" ,Font.BOLD,50));
+        label.setOpaque(true);
+        add(label);
 
         setVisible(true);
 

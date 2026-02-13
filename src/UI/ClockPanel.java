@@ -1,7 +1,9 @@
 package UI;
 
+import clock.ClockConfig;
 import game.Cell;
 import mediator.Event;
+import mediator.MediatorInterface;
 import mediator.User;
 
 import javax.swing.*;
@@ -11,7 +13,12 @@ import java.util.ArrayList;
 public class ClockPanel extends JPanel implements User {
     private JLabel whiteTime, blackTime;
     private JLabel whitePlayer,blackPlayer;
-    ClockPanel(){
+    private MediatorInterface mediator;
+
+    ClockPanel(MediatorInterface mediator){
+        this.mediator = mediator;
+        mediator.addUser(this);
+
 
         setLayout(new GridLayout(4,1));
 
@@ -20,23 +27,9 @@ public class ClockPanel extends JPanel implements User {
         blackPlayer.setForeground(Color.white);
         add(blackPlayer);
 
-        blackTime = new JLabel("10:00");
-        blackTime.setFont(new Font("Serif" ,Font.BOLD,30));
-        blackTime.setBackground(Color.black);
-        blackTime.setForeground(Color.white);
-        blackTime.setVerticalAlignment(SwingConstants.BOTTOM);
-        blackTime.setHorizontalAlignment(SwingConstants.CENTER);
-        blackTime.setOpaque(true);
-        add(blackTime);
+        blackTime = createTimerLabel(SwingConstants.BOTTOM,Color.BLACK,Color.WHITE);
+        whiteTime = createTimerLabel(SwingConstants.TOP,Color.WHITE,Color.BLACK);
 
-
-        whiteTime = new JLabel("10:00");
-        whiteTime.setFont(new Font("Serif" ,Font.BOLD,30));
-        whiteTime.setBackground(Color.white);
-        whiteTime.setVerticalAlignment(SwingConstants.TOP);
-        whiteTime.setHorizontalAlignment(SwingConstants.CENTER);
-        whiteTime.setOpaque(true);
-        add(whiteTime);
 
         whitePlayer = new JLabel("PLAYER A");
         whitePlayer.setHorizontalAlignment(SwingConstants.CENTER);
@@ -47,6 +40,19 @@ public class ClockPanel extends JPanel implements User {
         setVisible(true);
     }
 
+    private JLabel createTimerLabel(int vertical,Color bg,Color fg){
+        JLabel label = new JLabel("00:00");
+        label.setFont(new Font("Serif" ,Font.BOLD,30));
+        label.setBackground(bg);
+        label.setForeground(fg);
+        label.setVerticalAlignment(vertical);
+        label.setHorizontalAlignment(SwingConstants.CENTER);
+        label.setOpaque(true);
+
+        add(label);
+        return label;
+    }
+
     @Override
     public void sendMessage(Event event, ArrayList<Cell> squares, String msg) {
 
@@ -54,6 +60,32 @@ public class ClockPanel extends JPanel implements User {
 
     @Override
     public void recieveMessage(Event event, ArrayList<Cell> squares, String msg) {
+        if (event == Event.SET_TIME){
+            String str[] = msg.split(",");
 
+            long wTime = Long.parseLong(str[1]);
+            long bTime = Long.parseLong(str[2]);
+
+            whiteTime.setText(convert(wTime));
+            //System.out.println("time set to:"+convert(wTime)+" ,"+convert(bTime));
+            blackTime.setText(convert(bTime));
+
+
+        }
+
+        if (event == Event.GAME_OVER){
+
+        }
+
+
+    }
+
+
+    public String convert(long milliseconds){
+        long minutes = (milliseconds/1000)/60;
+        long seconds =(milliseconds/1000)%60;
+        long ms = milliseconds %1000;
+
+        return String.format("%02d:%02d",minutes,seconds);
     }
 }

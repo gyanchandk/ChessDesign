@@ -4,10 +4,12 @@ import UI.Chessboard;
 import com.sun.jdi.PathSearchingVirtualMachine;
 import factory.*;
 import mediator.*;
+import randomPlay.WeightFn;
 
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.IllegalFormatCodePointException;
 import java.util.List;
 
 public class Board  implements User {
@@ -28,6 +30,8 @@ public class Board  implements User {
     private Cell promotionSquare;
     private long captureCount;
     private ArrayList<Cell> rmoves;
+    private boolean updateBoard = false;
+    private int boardValue=0;
 
 
     public Board (String fen, MediatorInterface mediator){
@@ -131,9 +135,9 @@ public class Board  implements User {
     }
 
 
-    public void makeMove(Piece piece, Cell cell , boolean updateBoard){
+    public void makeMove(Piece piece, Cell cell){
 
-        decipherMove(piece,cell,updateBoard);
+        decipherMove(piece,cell);
 
     }
 
@@ -157,8 +161,8 @@ public class Board  implements User {
         enpassantSquare = memento.enPassantSq;
         //System.out.println("enpassant reset to -----------------------------------"+enpassantSquare);
 
-
-        makeUpdateSquareMsg(memento.movements,Direction.UNDO_MOVE);
+        if (updateBoard)
+            makeUpdateSquareMsg(memento.movements,Direction.UNDO_MOVE);
         //print();
 
         changeTurn();
@@ -193,6 +197,8 @@ public class Board  implements User {
 
                 piece.setSquare(new Cell(i,j));
                 pieces[i][j]=piece;
+
+                boardValue+= WeightFn.pieceValue.get(piece.getNotation());
 
                 if (piece.getName()==PieceName.WHITEKING){
                     whiteKingSquare = piece.getSquare();
@@ -268,6 +274,7 @@ public class Board  implements User {
 
             if (piece.getColor()!=turn)return;
 
+            updateBoard = false;
             ArrayList<Cell> moves = getMoves(piece);
             sendMessage(Event.HIGHLIGHT,moves,null);
 
@@ -275,7 +282,9 @@ public class Board  implements User {
 
         if (event == Event.MAKE_MOVE ){
             Cell dest = squares.get(0);
-            decipherMove(clickedPiece,dest,true);
+
+            updateBoard = true;
+            decipherMove(clickedPiece,dest);
 
         }
 
@@ -286,7 +295,7 @@ public class Board  implements User {
 
 
 
-    private void decipherMove(Piece piece,Cell dest,boolean updateBoard){
+    private void decipherMove(Piece piece,Cell dest){
         //print();
         ArrayList<Movement> movements = new ArrayList<>();
         //m1.,m2,m3
@@ -376,7 +385,7 @@ public class Board  implements User {
         }
 
         if (dest.promoteTo!='.'){
-            handlePromotionAutomatically(piece,dest,tmpEnpassant,updateBoard);
+            handlePromotionAutomatically(piece,dest,tmpEnpassant);
             return;
         }
 
@@ -417,9 +426,12 @@ public class Board  implements User {
             sendMessage(Event.SHOW_PROMOTION_POPUP,sq,null);
         }
 
+
         if (!promotionMove){
             changeTurn();
         }
+
+
 
 
 
@@ -429,7 +441,7 @@ public class Board  implements User {
         //System.out.println("enpassant set to +++++++++++++++++++++++++++++++"+sq);
    }
 
-    private void handlePromotionAutomatically(Piece piece, Cell dest,Cell tmpEnpassantsq,boolean updateBoard){
+    private void handlePromotionAutomatically(Piece piece, Cell dest,Cell tmpEnpassantsq){
         Cell src = piece.getSquare();
         Piece destPiece = pieceAt(dest);
 
@@ -454,10 +466,10 @@ public class Board  implements User {
         Memento memento = new Memento(movements,turn,tmpEnpassantsq,true);
         moveRecorder.saveMemento(memento);
 
-        if (updateBoard)
-            makeUpdateSquareMsg(memento.movements,Direction.MAKE_MOVE);
-
         changeTurn();
+        if (updateBoard){
+            makeUpdateSquareMsg(memento.movements,Direction.MAKE_MOVE);
+        }
 
     }
 
@@ -469,7 +481,8 @@ public class Board  implements User {
         movements.add(new Movement(promotionSquare,pieceAt(promotionSquare),piece));
         placePieceAt(piece,promotionSquare,Direction.MAKE_MOVE);
 
-        makeUpdateSquareMsg(movements,Direction.MAKE_MOVE);
+        if (updateBoard)
+            makeUpdateSquareMsg(movements,Direction.MAKE_MOVE);
 
         Memento memento  = new Memento(movements,turn,enpassantSquare,true,true);
         moveRecorder.saveMemento(memento);
@@ -477,11 +490,56 @@ public class Board  implements User {
         changeTurn();
     }
 
-    private void changeTurn(){
-        if (turn == PieceColor.BLACK)
-            turn = PieceColor.WHITE;
+    public boolean isNoMoveForOpponent(){
+        ArrayList<Move> moves = getAllMoves();
+        int count=0;
+        for (Move mv:moves){
+            count+=mv.squares.size();
+        }
+
+        if (count==0)return true;
+
+        return false;
+    }
+
+    public void checkForGameOverScenarios(){
+        if (!isNoMoveForOpponent()){
+            return;
+        }
+
+        if (turn==PieceColor.WHITE && moveService.isUnderCheck(pieceAt(whiteKingSquare)))
+            sendMessage(Event.GAME_OVER,null,"BLACK WON BY CHECKMATE !");
+
+        else if (turn==PieceColor.BLACK && moveService.isUnderCheck(pieceAt(blackKingSquare)))
+            sendMessage(Event.GAME_OVER,null,"WHITE WON BY CHECKMATE !");
+
         else
+            sendMessage(Event.GAME_OVER,null, "S T A L E M A T E");
+    }
+
+
+    private void changeTurn(){
+        if (turn == PieceColor.BLACK){
+            turn = PieceColor.WHITE;
+
+            if (updateBoard){
+                checkForGameOverScenarios();
+                sendMessage(Event.CLOCK_TICKING_FOR_WHITE,null,null);
+            }
+
+        }
+        else{
             turn = PieceColor.BLACK;
+
+            if (updateBoard){
+                checkForGameOverScenarios();
+                sendMessage(Event.CLOCK_TICKING_FOR_BLACK,null,null);
+            }
+
+        }
+
+
+
     }
 
     private void makeUpdateSquareMsg(ArrayList<Movement> movements, Direction direction){
@@ -523,7 +581,8 @@ public class Board  implements User {
 //            print();
 //            moveRecorder.showRecord();
 //            System.out.println("=========end===========");
-            makeMove(piece,move,false);
+            updateBoard = false;
+            makeMove(piece,move);
             //System.out.println("after making move:"+move);
             //print();
             if(!moveService.isUnderCheck(king))
@@ -581,7 +640,6 @@ public class Board  implements User {
             for (int j=0;j<8;j++){
 
                 if (pieces[i][j].getColor() == turn){
-                    //System.out.println(i+" ,"+j+ ">>"+enpassantSquare+" "+enPassantPawn);
                     moves.add(new Move(pieces[i][j],getMoves(pieces[i][j])));
                 }
             }
@@ -597,5 +655,20 @@ public class Board  implements User {
         ArrayList<Move> moves = new ArrayList<>();
         moves.add(new Move(pieceAt(cell),getMoves(pieceAt(cell))));
         return moves;
+    }
+
+    public String displayBoard(){
+
+
+        StringBuilder sb = new StringBuilder();
+        for(int i=0;i<8;i++){
+            for(int j=0;j<8;j++){
+
+                sb.append(pieces[i][j].getNotation());
+            }
+
+        }
+
+        return sb.toString();
     }
 }
