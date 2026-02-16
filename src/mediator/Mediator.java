@@ -21,10 +21,10 @@ public class Mediator implements MediatorInterface{
     @Override
     public void sendMessage(User sender, Event event, ArrayList<Cell> squares, String msg) {
 
-        System.out.println("mediator: "+ sender.getClass()
-                +" event:"+event
-                +" sq:"+squares
-                +"msg:"+msg);
+//        System.out.println("mediator: "+ sender.getClass()
+//                +" event:"+event
+//                +" sq:"+squares
+//                +"msg:"+msg);
 
         for (User user: users){
             if (user!=sender){

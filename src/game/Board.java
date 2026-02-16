@@ -289,7 +289,10 @@ public class Board  implements User {
         }
 
         if(event == Event.UNDO_MOVE){
+            updateBoard = true;
             undoMove();
+
+            System.out.println(" undo move requested in ---------------------");
         }
     }
 
