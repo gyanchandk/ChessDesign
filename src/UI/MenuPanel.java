@@ -24,12 +24,12 @@ public class MenuPanel extends JPanel implements ActionListener, User {
         undoBtn.addActionListener(this);
         add(undoBtn);
 
-        JLabel label = new JLabel("\u2654");
-        label.setForeground(Color.white);
-        label.setBackground(Color.BLACK);
-        label.setFont(new Font("Serif" ,Font.BOLD,50));
-        label.setOpaque(true);
-        add(label);
+//        JLabel label = new JLabel("\u2654");
+//        label.setForeground(Color.white);
+//        label.setBackground(Color.BLACK);
+//        label.setFont(new Font("Serif" ,Font.BOLD,50));
+//        label.setOpaque(true);
+//        add(label);
 
         setVisible(true);
 

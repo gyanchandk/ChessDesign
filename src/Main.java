@@ -10,7 +10,7 @@ public class Main {
 
 
         Perft perft = new Perft();
-        perft.generateResult(2,fen);
+        perft.generateResult(3,fen);
 
 
 
