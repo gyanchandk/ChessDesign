@@ -10,6 +10,7 @@ public class Memento {
     Cell enPassantSq;
     PieceColor turn;
     boolean isPromotionMove;
+    boolean isManualpromotion;
 
     Memento(ArrayList<Movement> movements,
             PieceColor turn,Cell enPassantSq,boolean... isPromotionMove){
@@ -20,13 +21,16 @@ public class Memento {
 
         if (isPromotionMove.length>0)
             this.isPromotionMove = isPromotionMove[0];
+
+        if (isPromotionMove.length>1)
+            this.isManualpromotion = isPromotionMove[0];
     }
 
     @Override
     public String toString() {
-        return (movements+" " +
-                "\n enpassantSq:"+ enPassantSq+
-                "\n turn:"+turn);
+        return ("\n"+movements+" " +
+                " ,enpassantSq:"+ enPassantSq+
+                " ,turn:"+turn);
 
     }
 }

@@ -1,0 +1,70 @@
+/usr/lib/jvm/java-1.21.0-openjdk-amd64/bin/java -javaagent:/snap/intellij-idea-community/588/lib/idea_rt.jar=41091 -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath /home/gyan/IdeaProjects/ChessDesign/out/production/ChessDesign testing.Perft
+r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10
+
+r . . . . r k .
+. p p . q p p p
+p . n p . n . .
+. . b . p . B .
+. . B . P . b .
+P . N P . N . .
+. P P . Q P P P
+R . . . . R K .
+turn:WHITE enpsSQ:null
+=====================================
+g5f6: 79097
+g5h6: 89238
+g5f4: 99547
+g5e3: 91743
+g5d2: 89433
+g5c1: 81175
+g5h4: 83607
+c4b5: 84686
+c4a6: 87691
+c4d5: 82111
+c4e6: 88890
+c4f7: 8203
+c4b3: 84078
+c4a2: 83990
+a3a4: 89719
+c3b5: 86102
+c3d5: 84310
+c3a4: 83785
+c3a2: 81990
+c3b1: 74196
+c3d1: 72167
+d3d4: 93464
+f3e5: 111761
+f3d4: 98744
+f3h4: 89355
+f3d2: 87558
+f3e1: 77246
+b2b3: 83959
+b2b4: 85907
+e2e3: 90128
+e2d2: 89961
+e2e1: 84117
+e2d1: 82176
+g2g3: 89798
+h2h3: 93404
+h2h4: 87792
+a1a2: 80000
+a1b1: 83917
+a1c1: 81943
+a1d1: 79961
+a1e1: 76017
+f1e1: 87928
+f1d1: 87918
+f1c1: 85946
+f1b1: 83966
+g1h1: 95870
+Total nodes: 3894594
+
+r . . . . r k .
+. p p . q p p p
+p . n p . n . .
+. . b . p . B .
+. . B . P . b .
+P . N P . N . .
+. P P . Q P P P
+R . . . . R K .
+turn:WHITE enpsSQ:null

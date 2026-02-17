@@ -13,16 +13,25 @@ import java.awt.event.MouseListener;
 import java.util.ArrayList;
 
 public class ChessSquare extends JLabel implements MouseListener, User {
+    private Chessbox chessbox;
     private Cell id;
     private MediatorInterface mediator;
     private boolean isPartOfHint=false;
-    ChessSquare(MediatorInterface mediator) {
+    private JDialog whitePromotionPopup,blackPromotionPopup;
+
+    ChessSquare(MediatorInterface mediator,Chessbox cb) {
+        chessbox = cb;
         this.mediator = mediator;
         setFont(new Font("Serif" ,Font.BOLD,50));
         setOpaque(true);
         setHorizontalAlignment(SwingConstants.CENTER);
         setVerticalAlignment(SwingConstants.CENTER);
         addMouseListener(this );
+
+        whitePromotionPopup = new WhitePromotionPopup(mediator);
+        blackPromotionPopup = new BlackPromotionPopup(mediator);
+
+
     }
 
     public void setId(Cell id) {
@@ -43,21 +52,19 @@ public class ChessSquare extends JLabel implements MouseListener, User {
         isPartOfHint = false;
 
     }
-    public void setPartOfHint(boolean flag){
-        isPartOfHint = flag;
+
+    public Cell getId() {
+        return id;
     }
 
     @Override
     public void mouseClicked(MouseEvent mouseEvent) {
-        ArrayList<Cell> square = new ArrayList<>();
-        square.add(id);
+        chessbox.squareClicked(this);
 
-        if (!isPartOfHint)
-            sendMessage(Event.SQUARE_CLICKED,square,null);
+    }
 
-        if (isPartOfHint){
-            sendMessage(Event.MAKE_MOVE,square,null);
-        }
+    public boolean getIsPartOfHint(){
+        return isPartOfHint;
     }
 
     @Override
@@ -82,7 +89,17 @@ public class ChessSquare extends JLabel implements MouseListener, User {
 
     @Override
     public void sendMessage(Event event, ArrayList<Cell> squares, String msg) {
-        mediator.sendMessage(this,event,squares,msg);
+
+    }
+
+    public void showWhitePromotionPopup(){
+        whitePromotionPopup.setLocation(this.getX(),this.getY());
+        whitePromotionPopup.setVisible(true);
+    }
+
+    public void showBlackPromotionPopup(){
+        blackPromotionPopup.setLocation(this.getX(),this.getY());
+        blackPromotionPopup.setVisible(true);
     }
 
     @Override

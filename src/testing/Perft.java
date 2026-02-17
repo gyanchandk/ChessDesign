@@ -1,31 +1,78 @@
 package testing;
 
+import factory.Piece;
 import game.Board;
+import game.Cell;
 import game.Game;
 import game.Move;
+import mediator.NullMediator;
 
 import java.util.ArrayList;
 
 public class Perft {
-    public static void main(String[] args) {
+    private Board board;
+    public long perftCount( long depth){
+        if (depth==0)return 1;
+        long count =0;
 
-        String fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQqk - 1 2";
-        fen ="2kr3r/p1ppqpb1/bn2Qnp1/3PN3/1p2P3/2N5/PPPBBPPP/R3K2R b KQ - 3 2"; //44
-        fen ="rnb2k1r/pp1Pbppp/2p5/q7/2B5/8/PPPQNnPP/RNB1K2R w KQ - 3 9";
-        fen = "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1";//kwp
-        fen = "r3k2r/p1ppqNb1/bn2pnp1/3P4/1p2P3/2N2Q1p/PPPBBPPP/R3K2R b KQkq - 0 1"; //pos 2
-        Game game = new Game(fen);
+        ArrayList<Move> moves = board.getAllMoves();
 
-//        Board board = game.getBoard();
-//
-//        ArrayList<Move> moves = board.getAllMoves();
-//        int count =0;
-//        for (Move mv :moves){
-//            count+= mv.squares.size();
-//        }
-//        System.out.println("Move count:"+count);
+        for (Move mv :moves){
+            for (Cell dest: mv.squares){
+                board.makeMove(mv.piece,dest);
+                count+=perftCount(depth-1);
+                board.undoMove();
+            }
+        }
+
+        return count;
+    }
+
+    public static String cellToNotation(Cell cell){
+        String str="";
+        str+= (char) ('a'+ cell.getY());
+        str+=8- cell.getX()+"";
+        return str;
+    }
+
+    public void generateResult(int depth, String fen){
+        board = new Board(fen,new NullMediator());
+
+        board.print();
+
+        System.out.println(fen+"\n Node count for depth:"+depth+"\n");
+
+        ArrayList<Move> moves = board.getAllMoves();
+
+        long totalNodes=0;
+        for (Move mv :moves){
+            for (Cell dest: mv.squares){
+                Cell src = mv.piece.getSquare();
+
+                String srcname = cellToNotation(src);
+                String destname = cellToNotation(dest);
+
+                System.out.print(srcname+destname+": ");
+
+                board.makeMove(mv.piece,dest);
+
+                long x = perftCount(depth);
+                System.out.print(x);
+                totalNodes+=x;
+
+                board.undoMove();
+                System.out.println();
+
+            }
+
+        }
+
+        System.out.println("Total nodes: "+ totalNodes);
+
 
     }
+
+
 }
 
 

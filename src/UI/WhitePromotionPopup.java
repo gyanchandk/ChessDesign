@@ -3,30 +3,19 @@ package UI;
 import game.Cell;
 import mediator.Event;
 import mediator.MediatorInterface;
-import mediator.User;
 
-import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 
-public class WhitePromotionPanel extends PromotionPanel{
+public class WhitePromotionPopup extends PromotionPopup{
 
-    WhitePromotionPanel(MediatorInterface mediator) {
+    WhitePromotionPopup(MediatorInterface mediator) {
         super(mediator);
         queen.setText(ChessUnicode.getUnicode('Q'));
         rook.setText(ChessUnicode.getUnicode('R'));
         bishop.setText(ChessUnicode.getUnicode('B'));
         knight.setText(ChessUnicode.getUnicode('N'));
 
-        setVisible(false);
-    }
-
-
-    @Override
-    public void recieveMessage(Event event, ArrayList<Cell> squares, String msg) {
-        if (event == Event.SHOW_WHITE_PROMOTION_PANEL){
-            setVisible(true);
-        }
     }
 
     @Override
@@ -43,7 +32,5 @@ public class WhitePromotionPanel extends PromotionPanel{
 
         setVisible(false);
     }
+
 }
-
-
-

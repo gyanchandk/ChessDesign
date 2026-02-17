@@ -149,7 +149,7 @@ Total: 0
 
 Other Threads:
   0x00007a849c0795a0 WorkerThread "GC Thread#0"                     [id=23066, stack(0x00007a84a058f000,0x00007a84a068f000) (1024K)]
-  0x00007a849c08a150 ConcurrentGCThread "G1 Main Marker"            [id=23067, stack(0x00007a84a048e000,0x00007a84a058e000) (1024K)]
+  0x00007a849c08a150 ConcurrentGCThread "G1 AppMoveCounter Marker"            [id=23067, stack(0x00007a84a048e000,0x00007a84a058e000) (1024K)]
   0x00007a849c08b0f0 WorkerThread "G1 Conc#0"                       [id=23068, stack(0x00007a84a038d000,0x00007a84a048d000) (1024K)]
   0x00007a849c10d190 ConcurrentGCThread "G1 Refine#0"               [id=23069, stack(0x00007a8488f00000,0x00007a8489000000) (1024K)]
   0x00007a849c10e140 ConcurrentGCThread "G1 Service"                [id=23070, stack(0x00007a8488dff000,0x00007a8488eff000) (1024K)]

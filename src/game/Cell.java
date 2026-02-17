@@ -7,6 +7,7 @@ public class Cell {
     public Cell(int x,int y){
         this.x = x;
         this.y = y;
+        this.promoteTo='.';
 
     }
     public Cell(int x,int y , char promoteTo){

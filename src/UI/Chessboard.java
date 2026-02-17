@@ -1,5 +1,6 @@
 package UI;
 
+import clock.ClockConfig;
 import game.Cell;
 import game.Middleware;
 import mediator.Event;
@@ -11,31 +12,28 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
-public class Chessboard extends JFrame  implements User {
+public class Chessboard extends JFrame {
     private MediatorInterface mediator;
     private Chessbox chessbox;
     private MenuPanel menuPanel;
-    private PromotionPanel whitePromotionPanel,blackPromotionPanel;
+    private ClockPanel clockPanel;
 
     public Chessboard(MediatorInterface mediator){
         this.mediator = mediator;
-        mediator.addUser(this);
 
         setSize(600,600);
 
         chessbox = new Chessbox(mediator);
         add(chessbox,BorderLayout.CENTER);
 
+        clockPanel = new ClockPanel(mediator);
+        add(clockPanel,BorderLayout.EAST);
 
         menuPanel = new MenuPanel(mediator);
-        add(menuPanel,BorderLayout.EAST);
+        add(menuPanel,BorderLayout.SOUTH);
 
-        whitePromotionPanel = new WhitePromotionPanel(mediator);
-        add(whitePromotionPanel,BorderLayout.NORTH);
-
-        blackPromotionPanel = new BlackPromotionPanel(mediator);
-        add(blackPromotionPanel,BorderLayout.SOUTH);
-
+        long time = 10*60*1000;
+        new ClockConfig(time,time,mediator);
 
         setVisible(true);
 
@@ -45,20 +43,4 @@ public class Chessboard extends JFrame  implements User {
 
     }
 
-    @Override
-    public void sendMessage(Event event, ArrayList<Cell> squares, String msg) {
-
-    }
-
-    @Override
-    public void recieveMessage(Event event, ArrayList<Cell> squares, String msg) {
-
-        if(event == Event.UPDATE_WITH_FEN){
-            String fen = msg;
-            fen = Middleware.expandFEN(fen);
-            chessbox.update(fen);
-        }
-        //String fen = "r6r/1b2k1bq/8/8/7B/8/8/R3K2R";
-
-    }
 }

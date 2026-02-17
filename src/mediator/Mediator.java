@@ -2,6 +2,7 @@ package mediator;
 
 import game.Cell;
 
+import java.awt.*;
 import java.util.ArrayList;
 
 public class Mediator implements MediatorInterface{
@@ -14,16 +15,23 @@ public class Mediator implements MediatorInterface{
         users.add(user);
     }
 
+
+
+
     @Override
     public void sendMessage(User sender, Event event, ArrayList<Cell> squares, String msg) {
 
-        System.out.println("mediator: "+ sender.getClass() +" event:"+event);
+//        System.out.println("mediator: "+ sender.getClass()
+//                +" event:"+event
+//                +" sq:"+squares
+//                +"msg:"+msg);
+
         for (User user: users){
             if (user!=sender){
                 user.recieveMessage(event,squares,msg);
             }
         }
-        //System.out.println("===============================");
+
 
     }
 }

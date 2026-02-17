@@ -12,6 +12,12 @@ public class MoveRecorder {
         //System.out.println("current record:"+ record);
     }
 
+    public void showRecord(){
+        System.out.println("current record:"+ record);
+    }
+
+
+
     public Memento getLastSavedMemento(){
         if (record.isEmpty())return null;
 
